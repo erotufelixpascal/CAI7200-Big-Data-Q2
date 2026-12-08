@@ -52,8 +52,4 @@ Run from this folder, in order:
 
 Results are deterministic, except for measured timings (latency, fit times, benchmark), which vary slightly between runs.
 
-## Before submitting
 
-1. Open `report/CAI7200_Q2_Report.docx` and fill in your **name** and **registration number** on the title page.
-2. Right-click the table of contents and choose **Update Field → Update entire table**.
-3. If you edit any `report/sections/*.md` file, rebuild with `src\build_docs.py`. Rebuilding overwrites the `.docx`, so make Markdown edits *before* any final edits in Word.
