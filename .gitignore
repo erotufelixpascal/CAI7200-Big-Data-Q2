@@ -17,3 +17,18 @@ derby.log
 
 # Report (kept local only)
 report/
+
+# Secrets and credentials (never commit)
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+id_rsa*
+id_ed25519*
+credentials*.json
+secrets*.*
+*.secret
+.netrc
+.claude/settings.local.json
