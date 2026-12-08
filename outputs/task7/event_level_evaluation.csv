@@ -1,0 +1,6 @@
+model,test_flood_events,events_warned_pct,warned_3h_ahead_pct,median_lead_h,alert_episodes,false_alarm_episodes,false_alarms_per_gauge_month
+Rule: within 0.5 m of threshold (WATCH),54,100.0,70.4,6.0,162,107,0.81
+Rule: 6 h trend extrapolation,54,96.3,85.2,6.0,111,57,0.43
+Logistic Regression,54,94.4,88.9,8.0,158,107,0.81
+Random Forest,54,98.1,92.6,8.0,152,98,0.74
+Gradient-Boosted Trees,54,94.4,92.6,8.0,149,94,0.71

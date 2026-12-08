@@ -1,0 +1,4 @@
+approach,median_delay_h,max_delay_h,warned_before_peak_pct
+Streaming (Spark Structured Streaming),2.0,2.0,87.6
+Hourly batch job,2.2,2.2,87.6
+Daily (nightly) batch job,18.0,25.0,42.2

@@ -1,0 +1,271 @@
+model,station_id,onset,warned,lead_h
+Rule: within 0.5 m of threshold (WATCH),ST01,2025-04-04 18:00:00,True,1.0
+Rule: within 0.5 m of threshold (WATCH),ST01,2025-04-11 01:00:00,True,12.0
+Rule: within 0.5 m of threshold (WATCH),ST01,2025-04-20 02:00:00,True,9.0
+Rule: within 0.5 m of threshold (WATCH),ST01,2025-11-08 01:00:00,True,2.0
+Rule: within 0.5 m of threshold (WATCH),ST01,2025-11-11 17:00:00,True,12.0
+Rule: within 0.5 m of threshold (WATCH),ST01,2025-11-19 01:00:00,True,12.0
+Rule: within 0.5 m of threshold (WATCH),ST01,2025-11-22 05:00:00,True,8.0
+Rule: within 0.5 m of threshold (WATCH),ST02,2025-03-20 21:00:00,True,12.0
+Rule: within 0.5 m of threshold (WATCH),ST02,2025-05-22 02:00:00,True,2.0
+Rule: within 0.5 m of threshold (WATCH),ST02,2025-11-11 02:00:00,True,3.0
+Rule: within 0.5 m of threshold (WATCH),ST05,2025-10-27 17:00:00,True,12.0
+Rule: within 0.5 m of threshold (WATCH),ST05,2025-11-12 08:00:00,True,9.0
+Rule: within 0.5 m of threshold (WATCH),ST07,2025-01-03 07:00:00,True,3.0
+Rule: within 0.5 m of threshold (WATCH),ST07,2025-03-24 01:00:00,True,2.0
+Rule: within 0.5 m of threshold (WATCH),ST07,2025-05-14 22:00:00,True,3.0
+Rule: within 0.5 m of threshold (WATCH),ST07,2025-07-29 01:00:00,True,2.0
+Rule: within 0.5 m of threshold (WATCH),ST07,2025-10-24 05:00:00,True,9.0
+Rule: within 0.5 m of threshold (WATCH),ST07,2025-10-26 23:00:00,True,7.0
+Rule: within 0.5 m of threshold (WATCH),ST07,2025-11-02 03:00:00,True,12.0
+Rule: within 0.5 m of threshold (WATCH),ST07,2025-11-26 23:00:00,True,2.0
+Rule: within 0.5 m of threshold (WATCH),ST11,2025-04-02 02:00:00,True,2.0
+Rule: within 0.5 m of threshold (WATCH),ST11,2025-04-25 08:00:00,True,4.0
+Rule: within 0.5 m of threshold (WATCH),ST11,2025-05-31 01:00:00,True,2.0
+Rule: within 0.5 m of threshold (WATCH),ST12,2025-05-08 09:00:00,True,10.0
+Rule: within 0.5 m of threshold (WATCH),ST12,2025-10-31 23:00:00,True,2.0
+Rule: within 0.5 m of threshold (WATCH),ST12,2025-11-05 17:00:00,True,8.0
+Rule: within 0.5 m of threshold (WATCH),ST16,2025-04-16 02:00:00,True,5.0
+Rule: within 0.5 m of threshold (WATCH),ST16,2025-04-26 23:00:00,True,5.0
+Rule: within 0.5 m of threshold (WATCH),ST16,2025-05-26 06:00:00,True,6.0
+Rule: within 0.5 m of threshold (WATCH),ST16,2025-10-23 07:00:00,True,9.0
+Rule: within 0.5 m of threshold (WATCH),ST18,2025-06-29 23:00:00,True,2.0
+Rule: within 0.5 m of threshold (WATCH),ST18,2025-10-21 06:00:00,True,4.0
+Rule: within 0.5 m of threshold (WATCH),ST18,2025-11-28 06:00:00,True,12.0
+Rule: within 0.5 m of threshold (WATCH),ST19,2025-04-05 19:00:00,True,2.0
+Rule: within 0.5 m of threshold (WATCH),ST19,2025-08-19 00:00:00,True,2.0
+Rule: within 0.5 m of threshold (WATCH),ST19,2025-09-17 00:00:00,True,2.0
+Rule: within 0.5 m of threshold (WATCH),ST21,2025-04-22 02:00:00,True,12.0
+Rule: within 0.5 m of threshold (WATCH),ST21,2025-04-22 18:00:00,True,2.0
+Rule: within 0.5 m of threshold (WATCH),ST21,2025-04-22 22:00:00,True,6.0
+Rule: within 0.5 m of threshold (WATCH),ST21,2025-04-26 20:00:00,True,12.0
+Rule: within 0.5 m of threshold (WATCH),ST21,2025-08-10 05:00:00,True,3.0
+Rule: within 0.5 m of threshold (WATCH),ST21,2025-10-04 06:00:00,True,4.0
+Rule: within 0.5 m of threshold (WATCH),ST21,2025-10-07 19:00:00,True,12.0
+Rule: within 0.5 m of threshold (WATCH),ST21,2025-11-26 00:00:00,True,2.0
+Rule: within 0.5 m of threshold (WATCH),ST24,2025-03-28 04:00:00,True,10.0
+Rule: within 0.5 m of threshold (WATCH),ST24,2025-03-31 21:00:00,True,3.0
+Rule: within 0.5 m of threshold (WATCH),ST24,2025-04-10 06:00:00,True,8.0
+Rule: within 0.5 m of threshold (WATCH),ST24,2025-04-13 02:00:00,True,12.0
+Rule: within 0.5 m of threshold (WATCH),ST24,2025-04-26 02:00:00,True,7.0
+Rule: within 0.5 m of threshold (WATCH),ST24,2025-05-23 07:00:00,True,9.0
+Rule: within 0.5 m of threshold (WATCH),ST24,2025-05-28 00:00:00,True,12.0
+Rule: within 0.5 m of threshold (WATCH),ST24,2025-10-09 20:00:00,True,12.0
+Rule: within 0.5 m of threshold (WATCH),ST24,2025-10-18 18:00:00,True,2.0
+Rule: within 0.5 m of threshold (WATCH),ST24,2025-10-26 19:00:00,True,12.0
+Rule: 6 h trend extrapolation,ST01,2025-04-04 18:00:00,True,2.0
+Rule: 6 h trend extrapolation,ST01,2025-04-11 01:00:00,True,7.0
+Rule: 6 h trend extrapolation,ST01,2025-04-20 02:00:00,True,6.0
+Rule: 6 h trend extrapolation,ST01,2025-11-08 01:00:00,True,7.0
+Rule: 6 h trend extrapolation,ST01,2025-11-11 17:00:00,True,1.0
+Rule: 6 h trend extrapolation,ST01,2025-11-19 01:00:00,True,12.0
+Rule: 6 h trend extrapolation,ST01,2025-11-22 05:00:00,True,7.0
+Rule: 6 h trend extrapolation,ST02,2025-03-20 21:00:00,True,4.0
+Rule: 6 h trend extrapolation,ST02,2025-05-22 02:00:00,True,6.0
+Rule: 6 h trend extrapolation,ST02,2025-11-11 02:00:00,True,6.0
+Rule: 6 h trend extrapolation,ST05,2025-10-27 17:00:00,True,12.0
+Rule: 6 h trend extrapolation,ST05,2025-11-12 08:00:00,True,6.0
+Rule: 6 h trend extrapolation,ST07,2025-01-03 07:00:00,True,6.0
+Rule: 6 h trend extrapolation,ST07,2025-03-24 01:00:00,True,6.0
+Rule: 6 h trend extrapolation,ST07,2025-05-14 22:00:00,True,5.0
+Rule: 6 h trend extrapolation,ST07,2025-07-29 01:00:00,True,6.0
+Rule: 6 h trend extrapolation,ST07,2025-10-24 05:00:00,True,5.0
+Rule: 6 h trend extrapolation,ST07,2025-10-26 23:00:00,True,5.0
+Rule: 6 h trend extrapolation,ST07,2025-11-02 03:00:00,True,8.0
+Rule: 6 h trend extrapolation,ST07,2025-11-26 23:00:00,True,5.0
+Rule: 6 h trend extrapolation,ST11,2025-04-02 02:00:00,True,5.0
+Rule: 6 h trend extrapolation,ST11,2025-04-25 08:00:00,True,6.0
+Rule: 6 h trend extrapolation,ST11,2025-05-31 01:00:00,True,6.0
+Rule: 6 h trend extrapolation,ST12,2025-05-08 09:00:00,True,10.0
+Rule: 6 h trend extrapolation,ST12,2025-10-31 23:00:00,True,5.0
+Rule: 6 h trend extrapolation,ST12,2025-11-05 17:00:00,True,5.0
+Rule: 6 h trend extrapolation,ST16,2025-04-16 02:00:00,True,5.0
+Rule: 6 h trend extrapolation,ST16,2025-04-26 23:00:00,True,5.0
+Rule: 6 h trend extrapolation,ST16,2025-05-26 06:00:00,True,6.0
+Rule: 6 h trend extrapolation,ST16,2025-10-23 07:00:00,True,5.0
+Rule: 6 h trend extrapolation,ST18,2025-06-29 23:00:00,True,5.0
+Rule: 6 h trend extrapolation,ST18,2025-10-21 06:00:00,True,6.0
+Rule: 6 h trend extrapolation,ST18,2025-11-28 06:00:00,True,6.0
+Rule: 6 h trend extrapolation,ST19,2025-04-05 19:00:00,True,2.0
+Rule: 6 h trend extrapolation,ST19,2025-08-19 00:00:00,True,6.0
+Rule: 6 h trend extrapolation,ST19,2025-09-17 00:00:00,True,5.0
+Rule: 6 h trend extrapolation,ST21,2025-04-22 02:00:00,True,7.0
+Rule: 6 h trend extrapolation,ST21,2025-04-22 18:00:00,False,
+Rule: 6 h trend extrapolation,ST21,2025-04-22 22:00:00,False,
+Rule: 6 h trend extrapolation,ST21,2025-04-26 20:00:00,True,11.0
+Rule: 6 h trend extrapolation,ST21,2025-08-10 05:00:00,True,7.0
+Rule: 6 h trend extrapolation,ST21,2025-10-04 06:00:00,True,6.0
+Rule: 6 h trend extrapolation,ST21,2025-10-07 19:00:00,True,2.0
+Rule: 6 h trend extrapolation,ST21,2025-11-26 00:00:00,True,5.0
+Rule: 6 h trend extrapolation,ST24,2025-03-28 04:00:00,True,7.0
+Rule: 6 h trend extrapolation,ST24,2025-03-31 21:00:00,True,4.0
+Rule: 6 h trend extrapolation,ST24,2025-04-10 06:00:00,True,6.0
+Rule: 6 h trend extrapolation,ST24,2025-04-13 02:00:00,True,8.0
+Rule: 6 h trend extrapolation,ST24,2025-04-26 02:00:00,True,5.0
+Rule: 6 h trend extrapolation,ST24,2025-05-23 07:00:00,True,7.0
+Rule: 6 h trend extrapolation,ST24,2025-05-28 00:00:00,True,5.0
+Rule: 6 h trend extrapolation,ST24,2025-10-09 20:00:00,True,12.0
+Rule: 6 h trend extrapolation,ST24,2025-10-18 18:00:00,True,2.0
+Rule: 6 h trend extrapolation,ST24,2025-10-26 19:00:00,True,1.0
+Logistic Regression,ST01,2025-04-04 18:00:00,True,2.0
+Logistic Regression,ST01,2025-04-11 01:00:00,True,6.0
+Logistic Regression,ST01,2025-04-20 02:00:00,True,8.0
+Logistic Regression,ST01,2025-11-08 01:00:00,True,8.0
+Logistic Regression,ST01,2025-11-11 17:00:00,True,12.0
+Logistic Regression,ST01,2025-11-19 01:00:00,True,5.0
+Logistic Regression,ST01,2025-11-22 05:00:00,True,12.0
+Logistic Regression,ST02,2025-03-20 21:00:00,True,12.0
+Logistic Regression,ST02,2025-05-22 02:00:00,True,8.0
+Logistic Regression,ST02,2025-11-11 02:00:00,True,10.0
+Logistic Regression,ST05,2025-10-27 17:00:00,True,12.0
+Logistic Regression,ST05,2025-11-12 08:00:00,True,12.0
+Logistic Regression,ST07,2025-01-03 07:00:00,True,11.0
+Logistic Regression,ST07,2025-03-24 01:00:00,True,9.0
+Logistic Regression,ST07,2025-05-14 22:00:00,True,5.0
+Logistic Regression,ST07,2025-07-29 01:00:00,True,8.0
+Logistic Regression,ST07,2025-10-24 05:00:00,True,9.0
+Logistic Regression,ST07,2025-10-26 23:00:00,True,5.0
+Logistic Regression,ST07,2025-11-02 03:00:00,True,4.0
+Logistic Regression,ST07,2025-11-26 23:00:00,True,7.0
+Logistic Regression,ST11,2025-04-02 02:00:00,True,8.0
+Logistic Regression,ST11,2025-04-25 08:00:00,True,12.0
+Logistic Regression,ST11,2025-05-31 01:00:00,True,8.0
+Logistic Regression,ST12,2025-05-08 09:00:00,True,11.0
+Logistic Regression,ST12,2025-10-31 23:00:00,True,7.0
+Logistic Regression,ST12,2025-11-05 17:00:00,True,5.0
+Logistic Regression,ST16,2025-04-16 02:00:00,True,7.0
+Logistic Regression,ST16,2025-04-26 23:00:00,True,5.0
+Logistic Regression,ST16,2025-05-26 06:00:00,True,12.0
+Logistic Regression,ST16,2025-10-23 07:00:00,True,9.0
+Logistic Regression,ST18,2025-06-29 23:00:00,True,6.0
+Logistic Regression,ST18,2025-10-21 06:00:00,True,12.0
+Logistic Regression,ST18,2025-11-28 06:00:00,True,6.0
+Logistic Regression,ST19,2025-04-05 19:00:00,True,12.0
+Logistic Regression,ST19,2025-08-19 00:00:00,True,12.0
+Logistic Regression,ST19,2025-09-17 00:00:00,True,6.0
+Logistic Regression,ST21,2025-04-22 02:00:00,True,7.0
+Logistic Regression,ST21,2025-04-22 18:00:00,False,
+Logistic Regression,ST21,2025-04-22 22:00:00,False,
+Logistic Regression,ST21,2025-04-26 20:00:00,True,11.0
+Logistic Regression,ST21,2025-08-10 05:00:00,True,10.0
+Logistic Regression,ST21,2025-10-04 06:00:00,True,12.0
+Logistic Regression,ST21,2025-10-07 19:00:00,True,3.0
+Logistic Regression,ST21,2025-11-26 00:00:00,True,7.0
+Logistic Regression,ST24,2025-03-28 04:00:00,True,3.0
+Logistic Regression,ST24,2025-03-31 21:00:00,True,5.0
+Logistic Regression,ST24,2025-04-10 06:00:00,True,8.0
+Logistic Regression,ST24,2025-04-13 02:00:00,True,2.0
+Logistic Regression,ST24,2025-04-26 02:00:00,True,6.0
+Logistic Regression,ST24,2025-05-23 07:00:00,True,7.0
+Logistic Regression,ST24,2025-05-28 00:00:00,True,3.0
+Logistic Regression,ST24,2025-10-09 20:00:00,True,2.0
+Logistic Regression,ST24,2025-10-18 18:00:00,True,12.0
+Logistic Regression,ST24,2025-10-26 19:00:00,False,
+Random Forest,ST01,2025-04-04 18:00:00,True,2.0
+Random Forest,ST01,2025-04-11 01:00:00,True,11.0
+Random Forest,ST01,2025-04-20 02:00:00,True,7.0
+Random Forest,ST01,2025-11-08 01:00:00,True,7.0
+Random Forest,ST01,2025-11-11 17:00:00,True,4.0
+Random Forest,ST01,2025-11-19 01:00:00,False,
+Random Forest,ST01,2025-11-22 05:00:00,True,8.0
+Random Forest,ST02,2025-03-20 21:00:00,True,12.0
+Random Forest,ST02,2025-05-22 02:00:00,True,8.0
+Random Forest,ST02,2025-11-11 02:00:00,True,8.0
+Random Forest,ST05,2025-10-27 17:00:00,True,12.0
+Random Forest,ST05,2025-11-12 08:00:00,True,9.0
+Random Forest,ST07,2025-01-03 07:00:00,True,7.0
+Random Forest,ST07,2025-03-24 01:00:00,True,6.0
+Random Forest,ST07,2025-05-14 22:00:00,True,5.0
+Random Forest,ST07,2025-07-29 01:00:00,True,7.0
+Random Forest,ST07,2025-10-24 05:00:00,True,9.0
+Random Forest,ST07,2025-10-26 23:00:00,True,5.0
+Random Forest,ST07,2025-11-02 03:00:00,True,11.0
+Random Forest,ST07,2025-11-26 23:00:00,True,5.0
+Random Forest,ST11,2025-04-02 02:00:00,True,7.0
+Random Forest,ST11,2025-04-25 08:00:00,True,11.0
+Random Forest,ST11,2025-05-31 01:00:00,True,7.0
+Random Forest,ST12,2025-05-08 09:00:00,True,11.0
+Random Forest,ST12,2025-10-31 23:00:00,True,6.0
+Random Forest,ST12,2025-11-05 17:00:00,True,3.0
+Random Forest,ST16,2025-04-16 02:00:00,True,7.0
+Random Forest,ST16,2025-04-26 23:00:00,True,5.0
+Random Forest,ST16,2025-05-26 06:00:00,True,12.0
+Random Forest,ST16,2025-10-23 07:00:00,True,9.0
+Random Forest,ST18,2025-06-29 23:00:00,True,5.0
+Random Forest,ST18,2025-10-21 06:00:00,True,10.0
+Random Forest,ST18,2025-11-28 06:00:00,True,12.0
+Random Forest,ST19,2025-04-05 19:00:00,True,3.0
+Random Forest,ST19,2025-08-19 00:00:00,True,6.0
+Random Forest,ST19,2025-09-17 00:00:00,True,6.0
+Random Forest,ST21,2025-04-22 02:00:00,True,12.0
+Random Forest,ST21,2025-04-22 18:00:00,True,2.0
+Random Forest,ST21,2025-04-22 22:00:00,True,6.0
+Random Forest,ST21,2025-04-26 20:00:00,True,12.0
+Random Forest,ST21,2025-08-10 05:00:00,True,9.0
+Random Forest,ST21,2025-10-04 06:00:00,True,8.0
+Random Forest,ST21,2025-10-07 19:00:00,True,12.0
+Random Forest,ST21,2025-11-26 00:00:00,True,6.0
+Random Forest,ST24,2025-03-28 04:00:00,True,10.0
+Random Forest,ST24,2025-03-31 21:00:00,True,4.0
+Random Forest,ST24,2025-04-10 06:00:00,True,8.0
+Random Forest,ST24,2025-04-13 02:00:00,True,8.0
+Random Forest,ST24,2025-04-26 02:00:00,True,8.0
+Random Forest,ST24,2025-05-23 07:00:00,True,9.0
+Random Forest,ST24,2025-05-28 00:00:00,True,7.0
+Random Forest,ST24,2025-10-09 20:00:00,True,12.0
+Random Forest,ST24,2025-10-18 18:00:00,True,2.0
+Random Forest,ST24,2025-10-26 19:00:00,True,12.0
+Gradient-Boosted Trees,ST01,2025-04-04 18:00:00,True,2.0
+Gradient-Boosted Trees,ST01,2025-04-11 01:00:00,True,9.0
+Gradient-Boosted Trees,ST01,2025-04-20 02:00:00,True,7.0
+Gradient-Boosted Trees,ST01,2025-11-08 01:00:00,True,7.0
+Gradient-Boosted Trees,ST01,2025-11-11 17:00:00,True,4.0
+Gradient-Boosted Trees,ST01,2025-11-19 01:00:00,False,
+Gradient-Boosted Trees,ST01,2025-11-22 05:00:00,True,8.0
+Gradient-Boosted Trees,ST02,2025-03-20 21:00:00,True,12.0
+Gradient-Boosted Trees,ST02,2025-05-22 02:00:00,True,7.0
+Gradient-Boosted Trees,ST02,2025-11-11 02:00:00,True,8.0
+Gradient-Boosted Trees,ST05,2025-10-27 17:00:00,True,12.0
+Gradient-Boosted Trees,ST05,2025-11-12 08:00:00,True,9.0
+Gradient-Boosted Trees,ST07,2025-01-03 07:00:00,True,8.0
+Gradient-Boosted Trees,ST07,2025-03-24 01:00:00,True,7.0
+Gradient-Boosted Trees,ST07,2025-05-14 22:00:00,True,5.0
+Gradient-Boosted Trees,ST07,2025-07-29 01:00:00,True,7.0
+Gradient-Boosted Trees,ST07,2025-10-24 05:00:00,True,9.0
+Gradient-Boosted Trees,ST07,2025-10-26 23:00:00,True,5.0
+Gradient-Boosted Trees,ST07,2025-11-02 03:00:00,True,11.0
+Gradient-Boosted Trees,ST07,2025-11-26 23:00:00,True,6.0
+Gradient-Boosted Trees,ST11,2025-04-02 02:00:00,True,7.0
+Gradient-Boosted Trees,ST11,2025-04-25 08:00:00,True,12.0
+Gradient-Boosted Trees,ST11,2025-05-31 01:00:00,True,7.0
+Gradient-Boosted Trees,ST12,2025-05-08 09:00:00,True,11.0
+Gradient-Boosted Trees,ST12,2025-10-31 23:00:00,True,6.0
+Gradient-Boosted Trees,ST12,2025-11-05 17:00:00,True,3.0
+Gradient-Boosted Trees,ST16,2025-04-16 02:00:00,True,9.0
+Gradient-Boosted Trees,ST16,2025-04-26 23:00:00,True,5.0
+Gradient-Boosted Trees,ST16,2025-05-26 06:00:00,True,12.0
+Gradient-Boosted Trees,ST16,2025-10-23 07:00:00,True,9.0
+Gradient-Boosted Trees,ST18,2025-06-29 23:00:00,True,5.0
+Gradient-Boosted Trees,ST18,2025-10-21 06:00:00,True,11.0
+Gradient-Boosted Trees,ST18,2025-11-28 06:00:00,True,12.0
+Gradient-Boosted Trees,ST19,2025-04-05 19:00:00,True,3.0
+Gradient-Boosted Trees,ST19,2025-08-19 00:00:00,True,7.0
+Gradient-Boosted Trees,ST19,2025-09-17 00:00:00,True,6.0
+Gradient-Boosted Trees,ST21,2025-04-22 02:00:00,True,10.0
+Gradient-Boosted Trees,ST21,2025-04-22 18:00:00,False,
+Gradient-Boosted Trees,ST21,2025-04-22 22:00:00,False,
+Gradient-Boosted Trees,ST21,2025-04-26 20:00:00,True,12.0
+Gradient-Boosted Trees,ST21,2025-08-10 05:00:00,True,10.0
+Gradient-Boosted Trees,ST21,2025-10-04 06:00:00,True,8.0
+Gradient-Boosted Trees,ST21,2025-10-07 19:00:00,True,12.0
+Gradient-Boosted Trees,ST21,2025-11-26 00:00:00,True,6.0
+Gradient-Boosted Trees,ST24,2025-03-28 04:00:00,True,12.0
+Gradient-Boosted Trees,ST24,2025-03-31 21:00:00,True,5.0
+Gradient-Boosted Trees,ST24,2025-04-10 06:00:00,True,8.0
+Gradient-Boosted Trees,ST24,2025-04-13 02:00:00,True,5.0
+Gradient-Boosted Trees,ST24,2025-04-26 02:00:00,True,8.0
+Gradient-Boosted Trees,ST24,2025-05-23 07:00:00,True,9.0
+Gradient-Boosted Trees,ST24,2025-05-28 00:00:00,True,7.0
+Gradient-Boosted Trees,ST24,2025-10-09 20:00:00,True,12.0
+Gradient-Boosted Trees,ST24,2025-10-18 18:00:00,True,12.0
+Gradient-Boosted Trees,ST24,2025-10-26 19:00:00,True,12.0

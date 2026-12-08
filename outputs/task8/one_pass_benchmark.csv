@@ -1,0 +1,3 @@
+job,seconds
+MapReduce pattern (read from disk),1.08
+Spark pattern (read + cache first),2.04

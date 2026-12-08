@@ -1,0 +1,41 @@
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+Streaming query started. Replaying 2024-03-19 00:00 .. 2024-03-23 23:00 (120 hours x 11 gauges = 1,320 readings)
+   ALERT batch  11: ST24  NORMAL -> WATCH   (median 2.97 m, threshold 3.44 m, data time 2024-03-20 07:00:00, latency 3.6 s)
+   ALERT batch  16: ST01  NORMAL -> WATCH   (median 4.38 m, threshold 4.88 m, data time 2024-03-20 18:00:00, latency 3.9 s)
+   ALERT batch  18: ST01   WATCH -> WARNING (median 4.94 m, threshold 4.88 m, data time 2024-03-20 23:00:00, latency 3.5 s)
+   ALERT batch  21: ST01 WARNING -> SEVERE  (median 5.90 m, threshold 4.88 m, data time 2024-03-21 07:00:00, latency 2.6 s)
+   ALERT batch  23: ST24   WATCH -> NORMAL  (median 2.90 m, threshold 3.44 m, data time 2024-03-21 10:00:00, latency 4.1 s)
+   ALERT batch  29: ST01  SEVERE -> WARNING (median 5.84 m, threshold 4.88 m, data time 2024-03-22 01:00:00, latency 3.2 s)
+   ALERT batch  37: ST01 WARNING -> SEVERE  (median 6.18 m, threshold 4.88 m, data time 2024-03-22 20:00:00, latency 2.5 s)
+
+=== Alerts issued (only on level changes) ===
+   station_name          window_end    from      to  median_level_m  threshold_m  latency_s
+Ntoroko Semliki 2024-03-20 07:00:00  NORMAL   WATCH            2.97         3.44       3.64
+    Kasese Town 2024-03-20 18:00:00  NORMAL   WATCH            4.38         4.88       3.89
+    Kasese Town 2024-03-20 23:00:00   WATCH WARNING            4.94         4.88       3.49
+    Kasese Town 2024-03-21 07:00:00 WARNING  SEVERE            5.90         4.88       2.60
+Ntoroko Semliki 2024-03-21 10:00:00   WATCH  NORMAL            2.90         3.44       4.05
+    Kasese Town 2024-03-22 01:00:00  SEVERE WARNING            5.84         4.88       3.18
+    Kasese Town 2024-03-22 20:00:00 WARNING  SEVERE            6.18         4.88       2.48
+
+=== Stream performance ===
+  wall time 127 s, micro-batches 52 (51 with data), rows 1,320
+  micro-batch duration: median 2318 ms, p95 2716 ms
+  end-to-end latency (message sent -> status computed): median 3.2 s, p95 4.7 s, max 9.4 s
+  alert latency: median 3.5 s, max 4.0 s
+
+  Spike test, ST16 +6.0 m at 2024-03-21 10:00:00: windows containing it had medians [2.41, 2.41, 2.39] m (threshold 4.23 m) -> no false alarm
+  Late-data test, ST12 readings 06:00-09:00 delivered at 11:00: final readings per 3-h window = {Timestamp('2024-03-21 04:00:00'): 3, Timestamp('2024-03-21 05:00:00'): 3, Timestamp('2024-03-21 06:00:00'): 3, Timestamp('2024-03-21 07:00:00'): 3, Timestamp('2024-03-21 08:00:00'): 3, Timestamp('2024-03-21 09:00:00'): 3}
+
+=== Batch vs streaming: when would each have warned, for every historical flood? ===
+  flood events: 185, median time from threshold crossing to peak: 9 h
+                              approach  median_delay_h  max_delay_h  warned_before_peak_pct
+Streaming (Spark Structured Streaming)             2.0          2.0                    87.6
+                      Hourly batch job             2.2          2.2                    87.6
+             Daily (nightly) batch job            18.0         25.0                    42.2
+
+Saved C:\UTAMU Code\Final Big Data\Solutions\diagrams\task6_streaming_alerts.png
+SUCCESS: The process with PID 12152 (child process of PID 26880) has been terminated.
+SUCCESS: The process with PID 26880 (child process of PID 16024) has been terminated.
+SUCCESS: The process with PID 16024 (child process of PID 8196) has been terminated.

@@ -1,0 +1,10 @@
+dataset,fault,method,planted,flagged,true_pos,precision,recall
+river,spike,rate-of-change (up & down > 1.5 m/h),150,150,150,1.0,1.0
+river,missing_code,null / -999 check,150,150,150,1.0,1.0
+river,stuck_sensor,identical value >= 6 h,169,169,169,1.0,1.0
+rainfall,spike,physical limit (> 400 mm/day),40,40,40,1.0,1.0
+rainfall,spike,IQR fence alone (Q3 + 3 IQR),40,292,40,0.137,1.0
+rainfall,missing_code,null / -999 check,80,80,80,1.0,1.0
+iot,out_of_range,physical range (-20 to 50 C),200,200,200,1.0,1.0
+iot,out_of_range,classic z-score |z| > 3,200,201,200,0.995,1.0
+iot,out_of_range,robust z (median/MAD) > 3.5,200,200,200,1.0,1.0

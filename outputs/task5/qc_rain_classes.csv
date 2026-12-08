@@ -1,0 +1,5 @@
+rain_class,days,min_mm,max_mm
+"EXTREME EVENT (real, warn)",252,28.7,151.4
+INVALID (physically implausible),40,462.6,898.8
+MISSING,80,,
+NORMAL,27028,0.0,45.3

@@ -1,0 +1,9 @@
+basin,stations,baseline_mm,jun_oct_2025_mm,anomaly_pct,status
+Kidepo,2,188.0,44.0,-76.8,SEVERE DROUGHT
+Aswa,2,432.0,330.0,-23.7,DRY
+Lake_Edward,3,645.0,503.0,-22.0,DRY
+Lake_Victoria,4,567.0,518.0,-8.6,NORMAL
+Lake_Kyoga,6,539.0,555.0,3.1,NORMAL
+Lake_Albert,4,589.0,628.0,6.6,NORMAL
+Victoria_Nile,2,493.0,528.0,7.2,NORMAL
+Albert_Nile,2,343.0,381.0,11.0,NORMAL

@@ -1,0 +1,6 @@
+model,type,params,threshold,val_pr_auc,test_pr_auc,test_roc_auc,fit_s,precision,recall,f1,f2,tp,fp,fn,tn
+Rule: within 0.5 m of threshold (WATCH),baseline,,,,,,0.0,0.0698,0.7308,0.1274,0.2525,228,3038,84,89104
+Rule: 6 h trend extrapolation,baseline,,,,,,0.0,0.5522,0.7628,0.6406,0.7088,238,193,74,91949
+Logistic Regression,ML,{'regParam': 0.01},0.4136,0.6522,0.5674,0.9958,5.5243,0.2945,0.7949,0.4298,0.5933,248,594,64,91548
+Random Forest,ML,{'maxDepth': 8},0.2046,0.7764,0.7127,0.9976,15.6869,0.3301,0.8686,0.4784,0.6549,271,550,41,91592
+Gradient-Boosted Trees,ML,"{'maxDepth': 4, 'maxIter': 60}",0.2834,0.7457,0.7022,0.9939,41.1794,0.3258,0.8301,0.4679,0.6339,259,536,53,91606

@@ -1,0 +1,16 @@
+# Python / Jupyter
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Generated data (rebuild with src/01_generate_data.py and src/03_build_data_lake.py)
+data/
+
+# Spark
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Word lock files
+~$*

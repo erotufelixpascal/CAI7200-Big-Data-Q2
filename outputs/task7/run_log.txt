@@ -1,0 +1,67 @@
+Flood events (>= 3 h above threshold, QC'd data): 179
+Simulated forecast skill: correlation with observed rain, today 0.80; heavy-rain days (>= 10 mm) forecast >= 10 mm: 70 %
+Modelling table built in 139 s (18 features)
+              rows  positive_rows_6h       from                  to  prevalence_pct  flood_events
+split                                                                                            
+train       138129               514 2023-01-02 2024-06-30 23:00:00           0.372            89
+validation   45879               215 2024-07-01 2024-12-31 23:00:00           0.469            36
+test         92454               312 2025-01-01 2025-12-30 23:00:00           0.337            54
+=== Model selection, horizon 6 h, sensors + forecast (fit on train, choose on validation) ===
+  Logistic Regression      {'regParam': 0.0}                      val PR-AUC 0.637  (fit 13 s)
+  Logistic Regression      {'regParam': 0.01}                     val PR-AUC 0.652  (fit 6 s)
+  Random Forest            {'maxDepth': 8}                        val PR-AUC 0.776  (fit 16 s)
+  Random Forest            {'maxDepth': 12}                       val PR-AUC 0.767  (fit 28 s)
+  Gradient-Boosted Trees   {'maxDepth': 4, 'maxIter': 60}         val PR-AUC 0.746  (fit 41 s)
+  Gradient-Boosted Trees   {'maxDepth': 5, 'maxIter': 100}        val PR-AUC 0.715  (fit 81 s)
+  class weight for positives: 16
+=== Test year 2025 (row level, alert threshold tuned on validation for F2) ===
+                                  model  threshold  test_pr_auc  test_roc_auc  precision  recall    f1    f2  tp   fp  fn
+Rule: within 0.5 m of threshold (WATCH)        NaN          NaN           NaN      0.070   0.731 0.127 0.253 228 3038  84
+          Rule: 6 h trend extrapolation        NaN          NaN           NaN      0.552   0.763 0.641 0.709 238  193  74
+                    Logistic Regression      0.414        0.567         0.996      0.295   0.795 0.430 0.593 248  594  64
+                          Random Forest      0.205        0.713         0.998      0.330   0.869 0.478 0.655 271  550  41
+                 Gradient-Boosted Trees      0.283        0.702         0.994      0.326   0.830 0.468 0.634 259  536  53
+Chosen model (highest validation PR-AUC): Random Forest {'maxDepth': 8}, alert threshold p >= 0.205
+                                  predicted: alert  predicted: no alert
+actual: flood starts within 6 h               271                   41
+actual: no flood within 6 h                   550                91592
+=== Feature importance ===
+               feature  gbt_importance  rf_importance  lr_coefficient_std
+    projected_gap_6h_m           0.581          0.386              -0.595
+   rain_fc_tomorrow_mm           0.099          0.054               0.303
+            rain_7d_mm           0.041          0.010              -0.003
+           rain_30d_mm           0.036          0.010               0.229
+               doy_sin           0.032          0.008              -0.037
+   dist_to_threshold_m           0.030          0.088              -0.623
+            rain_3d_mm           0.028          0.011               0.145
+               rise_1h           0.022          0.084               0.198
+                 level           0.022          0.031               0.216
+               rise_3h           0.020          0.145               0.224
+soil_moisture_yday_pct           0.017          0.010               0.159
+               rise_6h           0.016          0.098               0.229
+      rain_fc_today_mm           0.013          0.016               0.124
+            rain_1d_mm           0.012          0.006               0.103
+               doy_cos           0.011          0.008               0.062
+      basin_rain_1d_mm           0.009          0.009               0.120
+         level_max_24h           0.007          0.021               0.160
+           elevation_m           0.004          0.005              -0.127
+=== Event level, test year 2025 (warning = alert in the 12 h before the river crosses) ===
+                                  model  test_flood_events  events_warned_pct  warned_3h_ahead_pct  median_lead_h  alert_episodes  false_alarm_episodes  false_alarms_per_gauge_month
+Rule: within 0.5 m of threshold (WATCH)                 54              100.0                 70.4            6.0             162                   107                          0.81
+          Rule: 6 h trend extrapolation                 54               96.3                 85.2            6.0             111                    57                          0.43
+                    Logistic Regression                 54               94.4                 88.9            8.0             158                   107                          0.81
+                          Random Forest                 54               98.1                 92.6            8.0             152                    98                          0.74
+                 Gradient-Boosted Trees                 54               94.4                 92.6            8.0             149                    94                          0.71
+=== Ablation: sensors only vs sensors + rainfall forecast ===
+                                   variant  test_pr_auc  precision  recall    f1  events_warned_pct  warned_3h_ahead_pct  median_lead_h  false_alarms_per_gauge_month
+             Rule: 6 h trend extrapolation          NaN      0.552   0.763 0.641               96.3                 85.2            6.0                          0.43
+               Random Forest, sensors only        0.691      0.336   0.830 0.479               96.3                 88.9            7.0                          0.85
+Random Forest, sensors + rainfall forecast        0.713      0.330   0.869 0.478               98.1                 92.6            8.0                          0.74
+=== Horizon sensitivity (test year) ===
+ horizon_h  test_positive_rows  ml_pr_auc  ml_precision  ml_recall  ml_f1  rule_precision  rule_recall  rule_f1
+         3                 156      0.706         0.558      0.808  0.660           0.646        0.821    0.723
+         6                 312      0.713         0.330      0.869  0.478           0.552        0.763    0.641
+        12                 619      0.611         0.298      0.876  0.444           0.399        0.599    0.479
+Saved Random Forest pipeline to models\flood_onset_6h (alert threshold 0.205)
+Total run time 508 s
+Saved figures: task7_pr_curves.png, task7_feature_importance.png, task7_forecast_example.png

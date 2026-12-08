@@ -1,0 +1,129 @@
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+
+==============================================================================
+A1. Hadoop MapReduce (Streaming): rainfall per basin per month
+==============================================================================
+  mapper 0: input split of  6,851 lines ->  6,823 (key, value) pairs
+  mapper 1: input split of  6,850 lines ->  6,826 (key, value) pairs
+  mapper 2: input split of  6,850 lines ->  6,811 (key, value) pairs
+  mapper 3: input split of  6,850 lines ->  6,820 (key, value) pairs
+  reducer 0: received 13,421 values for 142 keys -> 142 output rows
+  reducer 1: received 13,859 values for 146 keys -> 146 output rows
+  records filtered out in map (missing codes / spikes): 120
+  output: 288 basin-month rows, time 0.79 s
+
+==============================================================================
+A2. Spark RDD (MapReduce style): map -> filter -> reduceByKey
+==============================================================================
+  input partitions: 4, output rows: 288, time 10.11 s
+
+==============================================================================
+A3. Spark DataFrame API: same job, declarative
+==============================================================================
+  output rows: 288, time 10.85 s
+
+  Physical plan (note the partial and final HashAggregate either side of the Exchange = shuffle):
+    AdaptiveSparkPlan isFinalPlan=true
+    +- == Final Plan ==
+       *(4) Sort [basin#37 ASC NULLS FIRST, month#69 ASC NULLS FIRST], true, 0
+       +- AQEShuffleRead coalesced
+          +- ShuffleQueryStage 2
+             +- Exchange rangepartitioning(basin#37 ASC NULLS FIRST, month#69 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [pla
+                +- *(3) HashAggregate(keys=[basin#37, _groupingexpression#94], functions=[count(1), sum(rainfall_mm#60), avg
+                   +- AQEShuffleRead coalesced
+                      +- ShuffleQueryStage 1
+                         +- Exchange hashpartitioning(basin#37, _groupingexpression#94, 8), ENSURE_REQUIREMENTS, [plan_id=17
+                            +- *(2) HashAggregate(keys=[basin#37, _groupingexpression#94], functions=[partial_count(1), part
+                               +- *(2) Project [rainfall_mm#60, basin#37, date_format(cast(date#59 as timestamp), yyyy-MM, S
+                                  +- *(2) BroadcastHashJoin [station_id#58], [station_id#17], Inner, BuildRight, false
+                                     :- *(2) Filter (((isnotnull(rainfall_mm#60) AND (rainfall_mm#60 >= 0.0)) AND (rainfall_
+                                     :  +- FileScan csv [station_id#58,date#59,rainfall_mm#60] Batched: false, DataFilters: 
+                                     +- BroadcastQueryStage 0
+                                        +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, true]),false)
+                                           +- *(1) Project [station_id#17, regexp_replace(basin#20,  , _, 1) AS basin#37]
+                                              +- *(1) Filter isnotnull(station_id#17)
+                                                 +- FileScan csv [station_id#17,basin#20] Batched: false, DataFilters: [isno
+    +- == Initial Plan ==
+       Sort [basin#37 ASC NULLS FIRST, month#69 ASC NULLS FIRST], true, 0
+       +- Exchange rangepartitioning(basin#37 ASC NULLS FIRST, month#69 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=8
+          +- HashAggregate(keys=[basin#37, _groupingexpression#94], functions=[count(1), sum(rainfall_mm#60), avg(rainfall_m
+             +- Exchange hashpartitioning(basin#37, _groupingexpression#94, 8), ENSURE_REQUIREMENTS, [plan_id=83]
+                +- HashAggregate(keys=[basin#37, _groupingexpression#94], functions=[partial_count(1), partial_sum(rainfall_
+                   +- Project [rainfall_mm#60, basin#37, date_format(cast(date#59 as timestamp), yyyy-MM, Some(UTC)) AS _gro
+                      +- BroadcastHashJoin [station_id#58], [station_id#17], Inner, BuildRight, false
+                         :- Filter (((isnotnull(rainfall_mm#60) AND (rainfall_mm#60 >= 0.0)) AND (rainfall_mm#60 <= 400.0)) 
+                         :  +- FileScan csv [station_id#58,date#59,rainfall_mm#60] Batched: false, DataFilters: [isnotnull(r
+                         +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=78]
+                            +- Project [station_id#17, regexp_replace(basin#20,  , _, 1) AS basin#37]
+                               +- Filter isnotnull(station_id#17)
+                                  +- FileScan csv [station_id#17,basin#20] Batched: false, DataFilters: [isnotnull(station_i
+
+==============================================================================
+Verification: do all three implementations agree?
+==============================================================================
+  MapReduce vs Spark RDD       : IDENTICAL (288 rows)
+  MapReduce vs Spark DataFrame : IDENTICAL (288 rows)
+                     implementation  seconds
+Hadoop MapReduce (Streaming, local)     0.79
+                          Spark RDD    10.11
+                    Spark DataFrame    10.85
+
+==============================================================================
+Results: rainfall by basin
+==============================================================================
+year           2023  2024  2025  heavy_rain_days_2023_25
+basin                                                   
+Lake_Edward    1624  1589  1503                       32
+Lake_Kyoga     1315  1553  1392                       45
+Lake_Albert    1552  1356  1514                       33
+Lake_Victoria  1482  1346  1347                       26
+Victoria_Nile  1367  1195  1352                       13
+Aswa           1152  1117   995                       14
+Albert_Nile    1090   850  1161                        7
+Kidepo          512   501   285                        6
+
+==============================================================================
+B. River levels: sustained flood-threshold exceedance per station per year
+==============================================================================
+  hours above threshold, raw readings           : 12,035
+  hours above threshold, after 3-h median filter: 11,896
+  hours in sustained (>= 3 h) flood events     : 11,892
+station_id     station_name  year  flood_hours  flood_events  flood_days  peak_above_threshold_m first_flood_day
+      ST01      Kasese Town  2023          345             3          19                    3.85      2023-03-26
+      ST01      Kasese Town  2024          528             9          33                    5.64      2024-01-10
+      ST01      Kasese Town  2025          444             7          23                    5.29      2025-04-04
+      ST02 Nyamwamba Bridge  2023          327             6          19                    4.35      2023-04-03
+      ST02 Nyamwamba Bridge  2024          269             6          15                    2.65      2024-04-26
+      ST02 Nyamwamba Bridge  2025          239             3          12                    1.79      2025-03-20
+      ST05   Mbale Namatala  2023          288             5          15                    2.56      2023-02-12
+      ST05   Mbale Namatala  2024          417            11          25                    2.70      2024-04-28
+      ST05   Mbale Namatala  2025          131             2           7                    1.14      2025-10-27
+      ST07 Butaleja Manafwa  2023          100             2           6                    2.04      2023-03-25
+      ST07 Butaleja Manafwa  2024          427             8          23                    4.06      2024-02-18
+      ST07 Butaleja Manafwa  2025          494             8          27                    3.19      2025-01-03
+      ST11      Aswa Bridge  2023          219             3          12                    3.08      2023-04-06
+      ST11      Aswa Bridge  2024          132             2           7                    1.98      2024-06-01
+      ST11      Aswa Bridge  2025          124             3           7                    1.83      2025-04-02
+      ST12          Pakwach  2023          236             3          12                    3.01      2023-03-18
+      ST12          Pakwach  2025          149             3           9                    3.00      2025-05-08
+      ST16 Kampala Nakivubo  2023          223             5          13                    4.94      2023-04-03
+      ST16 Kampala Nakivubo  2024          360             5          19                    3.76      2024-03-29
+      ST16 Kampala Nakivubo  2025          192             4          11                    1.03      2025-04-16
+      ST18 Jinja Owen Falls  2023          405             5          22                    4.60      2023-05-20
+      ST18 Jinja Owen Falls  2024          385             6          20                    2.67      2024-01-04
+      ST18 Jinja Owen Falls  2025          128             3           8                    3.42      2025-06-29
+      ST19     Masindi Port  2023          315             5          16                    5.09      2023-03-18
+      ST19     Masindi Port  2024           53             1           3                    1.78      2024-08-14
+      ST19     Masindi Port  2025          317             3          15                    4.29      2025-04-05
+      ST21    Mbarara Rwizi  2023          649            10          34                    5.62      2023-03-21
+      ST21    Mbarara Rwizi  2024          828             7          41                    3.92      2024-04-21
+      ST21    Mbarara Rwizi  2025          523             7          27                    4.26      2025-04-22
+      ST24  Ntoroko Semliki  2023         1154            11          57                    5.18      2023-03-11
+      ST24  Ntoroko Semliki  2024          692            11          40                    4.61      2024-03-29
+      ST24  Ntoroko Semliki  2025          799            10          42                    4.96      2025-03-28
+
+Saved figures to C:\UTAMU Code\Final Big Data\Solutions\diagrams
+SUCCESS: The process with PID 22216 (child process of PID 1004) has been terminated.
+SUCCESS: The process with PID 1004 (child process of PID 26164) has been terminated.
+SUCCESS: The process with PID 26164 (child process of PID 2832) has been terminated.

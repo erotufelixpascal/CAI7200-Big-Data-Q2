@@ -1,0 +1,196 @@
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+
+==========================================================================================
+PART 1. Load CLEANED-zone tables as DataFrames and register SQL views
+==========================================================================================
+  view rainfall      27,400 rows   6 columns
+  view river        289,344 rows   8 columns
+  view iot          657,600 rows   9 columns
+  view stations          25 rows  10 columns
+  view satellite      1,656 rows   7 columns
+
+  Schema of the nested satellite JSON (schema inferred on read):
+root
+ |-- acquired: string (nullable = true)
+ |-- cloud_cover_pct: long (nullable = true)
+ |-- image_uri: string (nullable = true)
+ |-- indices: struct (nullable = true)
+ |    |-- land_surface_temp_c: double (nullable = true)
+ |    |-- ndvi: double (nullable = true)
+ |-- region: struct (nullable = true)
+ |    |-- basin: string (nullable = true)
+ |    |-- centroid: array (nullable = true)
+ |    |    |-- element: double (containsNull = true)
+ |    |-- district: string (nullable = true)
+ |-- scene_id: string (nullable = true)
+ |-- sensor: string (nullable = true)
+
+
+==========================================================================================
+PART 2a. Filter: heavy-rain days (>= 50 mm) in the Lake Kyoga basin, Mar-May 2024
+==========================================================================================
+      date station_id   station_name district  rainfall_mm
+2024-04-18       ST25         Tororo   Tororo        151.4
+2024-04-29       ST25         Tororo   Tororo        111.4
+2024-04-29       ST09           Lira     Lira         84.5
+2024-05-08       ST09           Lira     Lira         81.8
+2024-04-30       ST06         Bududa   Bududa         62.4
+2024-03-14       ST06         Bududa   Bududa         60.5
+2024-04-28       ST05 Mbale Namatala    Mbale         56.6
+
+  DataFrame rows = 7, SQL rows = 7
+  Same optimised plan for DataFrame and SQL versions: True
+
+==========================================================================================
+PART 2b. Filter nested JSON: satellite scenes signalling vegetation stress / fire risk
+==========================================================================================
+  acquired district  basin  ndvi  lst_c  cloud_cover_pct
+2025-06-15   Moroto Kidepo 0.229  36.74               12
+2025-07-01   Kotido Kidepo 0.297  36.52                2
+2025-07-17   Moroto Kidepo 0.242  37.86               20
+2025-08-02   Kotido Kidepo 0.208  36.83                3
+2025-08-18   Kotido Kidepo 0.231  36.44                8
+2025-10-05   Kotido Kidepo 0.297  36.69                8
+
+  scenes by district/year:
+district  year
+Kotido    2025    4
+Moroto    2025    2
+
+==========================================================================================
+PART 3a. SQL: Jun-Oct rainfall anomaly 2025 vs 2023-24 baseline, by basin (drought)
+==========================================================================================
+        basin  stations  baseline_mm  jun_oct_2025_mm  anomaly_pct         status
+       Kidepo         2        188.0             44.0        -76.8 SEVERE DROUGHT
+         Aswa         2        432.0            330.0        -23.7            DRY
+  Lake_Edward         3        645.0            503.0        -22.0            DRY
+Lake_Victoria         4        567.0            518.0         -8.6         NORMAL
+   Lake_Kyoga         6        539.0            555.0          3.1         NORMAL
+  Lake_Albert         4        589.0            628.0          6.6         NORMAL
+Victoria_Nile         2        493.0            528.0          7.2         NORMAL
+  Albert_Nile         2        343.0            381.0         11.0         NORMAL
+
+==========================================================================================
+PART 3b. DataFrame: fire-danger days (Tmax >= 30 C and min humidity <= 35 %) per basin per year
+==========================================================================================
+        basin  days_2023  days_2024  days_2025
+       Kidepo          0          0        297
+  Albert_Nile          3          2          3
+  Lake_Albert          4          3          2
+   Lake_Kyoga          0          1          2
+         Aswa          1          1          1
+  Lake_Edward          1          1          0
+Lake_Victoria          0          0          0
+Victoria_Nile          0          0          0
+
+==========================================================================================
+PART 3c. SQL window functions: worst 3-day storm per station, top 3 stations per basin
+==========================================================================================
+        basin  rnk station_id   end_date  rain_3day_mm
+  Albert_Nile    1       ST12 2023-12-25         126.9
+  Albert_Nile    2       ST13 2025-04-07         124.4
+         Aswa    1       ST10 2023-06-09         205.9
+         Aswa    2       ST11 2023-04-07         120.5
+       Kidepo    1       ST14 2023-11-26         135.4
+       Kidepo    2       ST15 2024-11-24         131.9
+  Lake_Albert    1       ST23 2024-11-25         160.4
+  Lake_Albert    2       ST03 2025-10-18         157.6
+  Lake_Albert    3       ST24 2023-11-06         154.6
+  Lake_Edward    1       ST01 2024-03-23         181.3
+  Lake_Edward    2       ST22 2023-05-21         172.3
+  Lake_Edward    3       ST02 2023-10-09         157.7
+   Lake_Kyoga    1       ST06 2024-10-21         188.2
+   Lake_Kyoga    2       ST25 2024-04-18         158.6
+   Lake_Kyoga    3       ST08 2024-11-01         149.9
+Lake_Victoria    1       ST21 2023-10-17         173.5
+Lake_Victoria    2       ST17 2023-05-13         165.1
+Lake_Victoria    3       ST16 2023-05-04         161.0
+Victoria_Nile    1       ST19 2023-03-28         176.8
+Victoria_Nile    2       ST18 2023-06-14         150.9
+
+==========================================================================================
+PART 3d. Join + correlation: how many days does each river take to respond to rain?
+==========================================================================================
+station_id  lag_0d  lag_1d  lag_2d  lag_3d  lag_4d     station_name
+      ST01   0.596   0.503   0.428   0.336   0.324      Kasese Town
+      ST02   0.599   0.507   0.399   0.330   0.283 Nyamwamba Bridge
+      ST05   0.597   0.523   0.439   0.393   0.340   Mbale Namatala
+      ST07   0.592   0.507   0.403   0.314   0.252 Butaleja Manafwa
+      ST11   0.591   0.494   0.378   0.306   0.274      Aswa Bridge
+      ST12   0.592   0.496   0.398   0.360   0.311          Pakwach
+      ST16   0.596   0.531   0.444   0.356   0.292 Kampala Nakivubo
+      ST18   0.597   0.518   0.438   0.353   0.294 Jinja Owen Falls
+      ST19   0.595   0.498   0.428   0.364   0.297     Masindi Port
+      ST21   0.601   0.514   0.471   0.404   0.352    Mbarara Rwizi
+      ST24   0.595   0.506   0.428   0.373   0.331  Ntoroko Semliki
+
+  mean correlation across gauges by lag: {'lag_0d': 0.596, 'lag_1d': 0.509, 'lag_2d': 0.423, 'lag_3d': 0.354, 'lag_4d': 0.305}
+
+==========================================================================================
+PART 4a. River levels: rule-based + rate-of-change + flat-line detection
+==========================================================================================
+ qc_flag  count
+      OK 288875
+FLATLINE    169
+   SPIKE    150
+ MISSING    150
+
+  Examples of each fault type:
+station_id           timestamp  water_level_m  rise_m  fall_m
+      ST07 2023-01-02 01:00:00          9.285   7.918   7.953
+      ST07 2023-01-05 12:00:00          6.739   5.399   5.412
+      ST18 2023-01-12 23:00:00          6.819   4.014   4.084
+station_id  run_id       from         to  hours  stuck_value_m
+      ST19   13727 2024-08-03 2024-08-10    169           1.43
+
+==========================================================================================
+PART 4b. Unusual but REAL: sustained flood events (level above threshold for >= 3 h on valid data)
+==========================================================================================
+  flood events detected on quality-controlled data: 179
+station_id               start                 end  hours  peak_above_m
+      ST01 2024-03-20 21:00:00 2024-03-28 07:00:00    179          5.66
+      ST21 2023-10-16 17:00:00 2023-10-23 02:00:00    154          5.62
+      ST01 2025-04-04 18:00:00 2025-04-10 08:00:00    135          5.32
+      ST24 2023-11-05 16:00:00 2023-11-12 18:00:00    171          5.18
+      ST19 2023-03-27 18:00:00 2023-04-03 23:00:00    174          5.15
+
+==========================================================================================
+PART 4c. IoT temperature: classic z-score vs robust z-score (median/MAD) vs physical range
+==========================================================================================
+ classic_z_gt_3  robust_z_gt_3_5  outside_-20_50C
+            201              200              200
+
+==========================================================================================
+PART 4d. Rainfall: IQR outliers on wet days, then classify ERROR vs EXTREME EVENT
+==========================================================================================
+                      rain_class  days  min_mm  max_mm
+      EXTREME EVENT (real, warn)   252    28.7   151.4
+INVALID (physically implausible)    40   462.6   898.8
+                         MISSING    80     NaN     NaN
+                          NORMAL 27028     0.0    45.3
+
+==========================================================================================
+PART 4e. How good is the detection? Score against the ground-truth answer key
+==========================================================================================
+ dataset        fault                               method  planted  flagged  true_pos  precision  recall
+   river        spike rate-of-change (up & down > 1.5 m/h)      150      150       150      1.000     1.0
+   river missing_code                    null / -999 check      150      150       150      1.000     1.0
+   river stuck_sensor               identical value >= 6 h      169      169       169      1.000     1.0
+rainfall        spike        physical limit (> 400 mm/day)       40       40        40      1.000     1.0
+rainfall        spike         IQR fence alone (Q3 + 3 IQR)       40      292        40      0.137     1.0
+rainfall missing_code                    null / -999 check       80       80        80      1.000     1.0
+     iot out_of_range         physical range (-20 to 50 C)      200      200       200      1.000     1.0
+     iot out_of_range              classic z-score |z| > 3      200      201       200      0.995     1.0
+     iot out_of_range          robust z (median/MAD) > 3.5      200      200       200      1.000     1.0
+
+==========================================================================================
+PART 5. Write quality-controlled river levels (with qc_flag) to the CURATED zone
+==========================================================================================
+  written: C:\UTAMU Code\Final Big Data\Solutions\data\lake\curated\river_levels_qc
+  read back: [{'qc_flag': 'FLATLINE', 'count': 169}, {'qc_flag': 'MISSING', 'count': 150}, {'qc_flag': 'OK', 'count': 288875}, {'qc_flag': 'SPIKE', 'count': 150}]
+
+Saved figures to C:\UTAMU Code\Final Big Data\Solutions\diagrams
+SUCCESS: The process with PID 8632 (child process of PID 27452) has been terminated.
+SUCCESS: The process with PID 27452 (child process of PID 6672) has been terminated.
+SUCCESS: The process with PID 6672 (child process of PID 25720) has been terminated.

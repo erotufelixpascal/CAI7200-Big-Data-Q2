@@ -1,0 +1,4 @@
+implementation,seconds
+"Hadoop MapReduce (Streaming, local)",0.79
+Spark RDD,10.11
+Spark DataFrame,10.85

@@ -1,0 +1,4 @@
+horizon_h,test_positive_rows,ml_pr_auc,ml_precision,ml_recall,ml_f1,rule_precision,rule_recall,rule_f1
+3,156,0.706,0.558,0.808,0.66,0.646,0.821,0.723
+6,312,0.713,0.33,0.869,0.478,0.552,0.763,0.641
+12,619,0.611,0.298,0.876,0.444,0.399,0.599,0.479

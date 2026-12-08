@@ -1,0 +1,37 @@
+k-means, k=4, 10 iterations over 657,400 IoT readings
+A. MapReduce pattern (re-read + re-parse input, centroids written to and read from disk each job)
+   iteration  1: 2.87 s
+   iteration  2: 2.11 s
+   iteration  3: 2.56 s
+   iteration  4: 2.14 s
+   iteration  5: 1.80 s
+   iteration  6: 1.69 s
+   iteration  7: 1.74 s
+   iteration  8: 1.45 s
+   iteration  9: 1.64 s
+   iteration 10: 1.66 s
+B. Spark pattern (read + parse once, cache() in memory, iterate)
+   iteration  1: 2.46 s   (includes the one-off read + cache)
+   iteration  2: 0.49 s
+   iteration  3: 0.58 s
+   iteration  4: 0.74 s
+   iteration  5: 0.48 s
+   iteration  6: 0.54 s
+   iteration  7: 0.52 s
+   iteration  8: 0.50 s
+   iteration  9: 0.42 s
+   iteration 10: 0.52 s
+Same centroids from both patterns: True
+One-pass job (monthly mean per station), read once either way:
+   MapReduce pattern (read from disk)     1.08 s
+   Spark pattern (read + cache first)     2.04 s
+                            pattern  total_s  first_iteration_s  later_iterations_median_s  speed_up_vs_mapreduce
+MapReduce (disk between iterations)     19.7               2.87                       1.74                    1.0
+           Spark (cached in memory)      7.2               2.46                       0.52                    2.7
+Weather regimes found (cluster centres):
+   temperature_c  humidity_pct  soil_moisture_pct  wind_speed_kmh
+0           26.5          51.3               21.3             6.4
+1           19.5          64.9               21.8             8.2
+2           22.8          68.5               43.6             9.1
+3           24.8          54.5               21.5            13.2
+Saved C:\UTAMU Code\Final Big Data\Solutions\diagrams\task8_iterative_benchmark.png

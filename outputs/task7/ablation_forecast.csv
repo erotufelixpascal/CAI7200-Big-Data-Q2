@@ -1,0 +1,4 @@
+variant,test_pr_auc,precision,recall,f1,events_warned_pct,warned_3h_ahead_pct,median_lead_h,false_alarms_per_gauge_month
+Rule: 6 h trend extrapolation,,0.552,0.763,0.641,96.3,85.2,6.0,0.43
+"Random Forest, sensors only",0.691,0.336,0.83,0.479,96.3,88.9,7.0,0.85
+"Random Forest, sensors + rainfall forecast",0.713,0.33,0.869,0.478,98.1,92.6,8.0,0.74

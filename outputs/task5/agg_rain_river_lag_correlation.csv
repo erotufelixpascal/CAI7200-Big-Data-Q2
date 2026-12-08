@@ -1,0 +1,12 @@
+station_id,lag_0d,lag_1d,lag_2d,lag_3d,lag_4d,station_name
+ST01,0.596,0.503,0.428,0.336,0.324,Kasese Town
+ST02,0.599,0.507,0.399,0.33,0.283,Nyamwamba Bridge
+ST05,0.597,0.523,0.439,0.393,0.34,Mbale Namatala
+ST07,0.592,0.507,0.403,0.314,0.252,Butaleja Manafwa
+ST11,0.591,0.494,0.378,0.306,0.274,Aswa Bridge
+ST12,0.592,0.496,0.398,0.36,0.311,Pakwach
+ST16,0.596,0.531,0.444,0.356,0.292,Kampala Nakivubo
+ST18,0.597,0.518,0.438,0.353,0.294,Jinja Owen Falls
+ST19,0.595,0.498,0.428,0.364,0.297,Masindi Port
+ST21,0.601,0.514,0.471,0.404,0.352,Mbarara Rwizi
+ST24,0.595,0.506,0.428,0.373,0.331,Ntoroko Semliki

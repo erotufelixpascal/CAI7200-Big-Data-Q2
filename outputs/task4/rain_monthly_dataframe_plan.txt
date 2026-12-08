@@ -1,0 +1,34 @@
+AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   *(4) Sort [basin#37 ASC NULLS FIRST, month#69 ASC NULLS FIRST], true, 0
+   +- AQEShuffleRead coalesced
+      +- ShuffleQueryStage 2
+         +- Exchange rangepartitioning(basin#37 ASC NULLS FIRST, month#69 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=212]
+            +- *(3) HashAggregate(keys=[basin#37, _groupingexpression#94], functions=[count(1), sum(rainfall_mm#60), avg(rainfall_mm#60), sum(cast((rainfall_mm#60 >= 1.0) as int)), sum(cast((rainfall_mm#60 >= 50.0) as int)), max(rainfall_mm#60)], output=[basin#37, month#69, station_days#75L, total_mm#77, mean_mm#79, rain_days#81L, heavy_days#83L, max_mm#85])
+               +- AQEShuffleRead coalesced
+                  +- ShuffleQueryStage 1
+                     +- Exchange hashpartitioning(basin#37, _groupingexpression#94, 8), ENSURE_REQUIREMENTS, [plan_id=178]
+                        +- *(2) HashAggregate(keys=[basin#37, _groupingexpression#94], functions=[partial_count(1), partial_sum(rainfall_mm#60), partial_avg(rainfall_mm#60), partial_sum(cast((rainfall_mm#60 >= 1.0) as int)), partial_sum(cast((rainfall_mm#60 >= 50.0) as int)), partial_max(rainfall_mm#60)], output=[basin#37, _groupingexpression#94, count#102L, sum#103, sum#104, count#105L, sum#106L, sum#107L, max#108])
+                           +- *(2) Project [rainfall_mm#60, basin#37, date_format(cast(date#59 as timestamp), yyyy-MM, Some(UTC)) AS _groupingexpression#94]
+                              +- *(2) BroadcastHashJoin [station_id#58], [station_id#17], Inner, BuildRight, false
+                                 :- *(2) Filter (((isnotnull(rainfall_mm#60) AND (rainfall_mm#60 >= 0.0)) AND (rainfall_mm#60 <= 400.0)) AND isnotnull(station_id#58))
+                                 :  +- FileScan csv [station_id#58,date#59,rainfall_mm#60] Batched: false, DataFilters: [isnotnull(rainfall_mm#60), (rainfall_mm#60 >= 0.0), (rainfall_mm#60 <= 400.0), isnotnull(station..., Format: CSV, Location: InMemoryFileIndex(1 paths)[file:/C:/UTAMU Code/Final Big Data/Solutions/data/raw/rainfall_daily.csv], PartitionFilters: [], PushedFilters: [IsNotNull(rainfall_mm), GreaterThanOrEqual(rainfall_mm,0.0), LessThanOrEqual(rainfall_mm,400.0),..., ReadSchema: struct<station_id:string,date:date,rainfall_mm:double>
+                                 +- BroadcastQueryStage 0
+                                    +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=113]
+                                       +- *(1) Project [station_id#17, regexp_replace(basin#20,  , _, 1) AS basin#37]
+                                          +- *(1) Filter isnotnull(station_id#17)
+                                             +- FileScan csv [station_id#17,basin#20] Batched: false, DataFilters: [isnotnull(station_id#17)], Format: CSV, Location: InMemoryFileIndex(1 paths)[file:/C:/UTAMU Code/Final Big Data/Solutions/data/raw/stations.csv], PartitionFilters: [], PushedFilters: [IsNotNull(station_id)], ReadSchema: struct<station_id:string,basin:string>
++- == Initial Plan ==
+   Sort [basin#37 ASC NULLS FIRST, month#69 ASC NULLS FIRST], true, 0
+   +- Exchange rangepartitioning(basin#37 ASC NULLS FIRST, month#69 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=86]
+      +- HashAggregate(keys=[basin#37, _groupingexpression#94], functions=[count(1), sum(rainfall_mm#60), avg(rainfall_mm#60), sum(cast((rainfall_mm#60 >= 1.0) as int)), sum(cast((rainfall_mm#60 >= 50.0) as int)), max(rainfall_mm#60)], output=[basin#37, month#69, station_days#75L, total_mm#77, mean_mm#79, rain_days#81L, heavy_days#83L, max_mm#85])
+         +- Exchange hashpartitioning(basin#37, _groupingexpression#94, 8), ENSURE_REQUIREMENTS, [plan_id=83]
+            +- HashAggregate(keys=[basin#37, _groupingexpression#94], functions=[partial_count(1), partial_sum(rainfall_mm#60), partial_avg(rainfall_mm#60), partial_sum(cast((rainfall_mm#60 >= 1.0) as int)), partial_sum(cast((rainfall_mm#60 >= 50.0) as int)), partial_max(rainfall_mm#60)], output=[basin#37, _groupingexpression#94, count#102L, sum#103, sum#104, count#105L, sum#106L, sum#107L, max#108])
+               +- Project [rainfall_mm#60, basin#37, date_format(cast(date#59 as timestamp), yyyy-MM, Some(UTC)) AS _groupingexpression#94]
+                  +- BroadcastHashJoin [station_id#58], [station_id#17], Inner, BuildRight, false
+                     :- Filter (((isnotnull(rainfall_mm#60) AND (rainfall_mm#60 >= 0.0)) AND (rainfall_mm#60 <= 400.0)) AND isnotnull(station_id#58))
+                     :  +- FileScan csv [station_id#58,date#59,rainfall_mm#60] Batched: false, DataFilters: [isnotnull(rainfall_mm#60), (rainfall_mm#60 >= 0.0), (rainfall_mm#60 <= 400.0), isnotnull(station..., Format: CSV, Location: InMemoryFileIndex(1 paths)[file:/C:/UTAMU Code/Final Big Data/Solutions/data/raw/rainfall_daily.csv], PartitionFilters: [], PushedFilters: [IsNotNull(rainfall_mm), GreaterThanOrEqual(rainfall_mm,0.0), LessThanOrEqual(rainfall_mm,400.0),..., ReadSchema: struct<station_id:string,date:date,rainfall_mm:double>
+                     +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=78]
+                        +- Project [station_id#17, regexp_replace(basin#20,  , _, 1) AS basin#37]
+                           +- Filter isnotnull(station_id#17)
+                              +- FileScan csv [station_id#17,basin#20] Batched: false, DataFilters: [isnotnull(station_id#17)], Format: CSV, Location: InMemoryFileIndex(1 paths)[file:/C:/UTAMU Code/Final Big Data/Solutions/data/raw/stations.csv], PartitionFilters: [], PushedFilters: [IsNotNull(station_id)], ReadSchema: struct<station_id:string,basin:string>

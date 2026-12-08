@@ -1,0 +1,3 @@
+pattern,total_s,first_iteration_s,later_iterations_median_s,speed_up_vs_mapreduce
+MapReduce (disk between iterations),18.9,3.0,1.72,1.0
+Spark (cached in memory),7.6,2.74,0.53,2.5
