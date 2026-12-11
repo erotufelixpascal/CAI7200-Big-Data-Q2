@@ -298,14 +298,14 @@ def build_report() -> Path:
         ("Master of Artificial Intelligence & Data Science", 12, False),
         ("", 12, False),
         ("CAI 7200: Big Data Analytics", 13, True),
-        ("Final Examination Project, September – December 2026", 12, False),
+        ("Final Examination Project", 12, False),
         ("", 12, False),
         ("Question 2", 16, True),
         ("Design of a Big Data Analytics System for Environmental Monitoring "
          "and Disaster Prediction", 18, True),
         ("", 12, False), ("", 12, False),
-        ("Student Name: ______________________________", 12, False),
-        ("Registration Number: ______________________", 12, False),
+        ("Student Name: Erotu Felix Pascal", 12, False),
+        ("Registration Number: MAY26/MAIDS/0056U", 12, False),
         ("Submission Date: 11 December 2026", 12, False),
     ]:
         p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
