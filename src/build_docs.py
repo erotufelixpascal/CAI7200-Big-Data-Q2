@@ -14,6 +14,7 @@ Run:  .venv\\Scripts\\python.exe src\\build_docs.py
 """
 from __future__ import annotations
 
+import os
 import re
 from pathlib import Path
 
@@ -27,6 +28,7 @@ from docx.shared import Cm, Inches, Pt, RGBColor
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / "report"
+OUT_DIR = Path(os.environ.get("BUILD_OUT", REPORT))   # override to build a scratch copy
 SECTIONS = REPORT / "sections"
 
 # Report order: tasks first, then appendices. Missing files are skipped.
@@ -322,7 +324,7 @@ def build_report() -> Path:
         if path.exists():
             render_markdown(doc, path, first_h1_break=True)
 
-    out = REPORT / "CAI7200_Q2_Report.docx"
+    out = OUT_DIR / "CAI7200_Q2_Report.docx"
     doc.save(out)
     return out
 
@@ -330,7 +332,7 @@ def build_report() -> Path:
 def build_summary() -> Path:
     doc = Document(); setup_styles(doc); add_page_numbers(doc)
     render_markdown(doc, REPORT / "Study_Summary.md", first_h1_break=False)
-    out = REPORT / "Study_Summary.docx"
+    out = OUT_DIR / "Study_Summary.docx"
     doc.save(out)
     return out
 

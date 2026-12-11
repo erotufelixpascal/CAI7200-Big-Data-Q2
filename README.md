@@ -39,6 +39,7 @@ Run from this folder, in order:
 ```text
 .venv\Scripts\python.exe src\01_generate_data.py            # synthetic data (seed 7200)
 .venv\Scripts\python.exe src\02_architecture_diagram.py     # Figure 2.1
+.venv\Scripts\python.exe src\02b_technology_map.py          # Figure A.1
 .venv\Scripts\python.exe src\03_build_data_lake.py          # Task 3 (~1 min)
 .venv\Scripts\python.exe src\04_distributed_processing.py   # Task 4 (~1 min)
 .venv\Scripts\python.exe src\04a_mapreduce_flow_diagram.py
